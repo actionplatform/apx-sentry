@@ -1,6 +1,32 @@
-# apx-sentry
+<p align="center">
+  <img src="https://raw.githubusercontent.com/actionplatform/action-platform/master/docs/assets/icon.svg" alt="Action Platform" width="120">
+</p>
 
-[Sentry](https://sentry.io) for [Action Platform](https://github.com/actionplatform/action-platform): the access provider the core's access engine drives, and two read-only tools over issues. `apx-` is the prefix every Action Platform extension carries.
+<h1 align="center">apx-sentry</h1>
+
+<p align="center">
+  <strong>Sentry access and post-deploy errors, inside Action Platform.</strong>
+</p>
+
+<p align="center">
+  <a href="https://pypi.org/project/apx-sentry/"><img alt="PyPI" src="https://img.shields.io/pypi/v/apx-sentry?style=flat-square&logo=pypi&logoColor=white&color=2ea44f"></a>
+  <a href="https://github.com/actionplatform/apx-sentry/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/actionplatform/apx-sentry?style=flat-square&logo=github&color=2ea44f"></a>
+  <a href="https://github.com/actionplatform/apx-sentry/actions/workflows/code-quality.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/actionplatform/apx-sentry/code-quality.yml?branch=master&style=flat-square&label=ci"></a>
+  <a href="https://github.com/actionplatform/apx-sentry/blob/master/LICENSE"><img alt="License" src="https://img.shields.io/pypi/l/apx-sentry?style=flat-square&color=blue"></a>
+  <img alt="Python" src="https://img.shields.io/badge/python-%E2%89%A53.11-3776ab?style=flat-square&logo=python&logoColor=white">
+</p>
+
+---
+
+After a release, the question is "what broke?"; before it, "who can see our Sentry?". **apx-sentry** is the [Action Platform](https://github.com/actionplatform/action-platform) plugin that answers both: the access provider the core's access engine drives, and two read-only tools over issues — the ones first seen in a release, and the unresolved ones since a deploy. `apx-` is the prefix every Action Platform extension carries.
+
+## What you get
+
+- **Access management.** Organization and team membership next to the other services, through the core's `access_audit`, `access_who`, `access_sync`, `access_grant`, `access_revoke` and `access_offboard`. Changes are dry runs until applied. See [Access](#access).
+- **No pasted token on a hosted platform.** Access uses the organization's Sentry connection (**Settings → Services → Connect Sentry**, core 0.34 or later). See [The Sentry connection](#the-sentry-connection).
+- **Two read-only issue tools.** `sentry_release_issues` and `sentry_latest_errors`, also as `action-platform sentry release-issues|latest-errors`. See [Tools](#tools).
+
+## Install
 
 ```bash
 action-platform plugin install sentry
@@ -71,3 +97,15 @@ Tests run without a network against `tests/fake.py`, which answers only the rout
 ```bash
 AP_SENTRY_LIVE=1 AP_SENTRY_ORG=… AP_SENTRY_TOKEN=… AP_SENTRY_PROJECT=<slug> AP_SENTRY_RELEASE=<version> pytest tests/live
 ```
+
+## How it fits in Action Platform
+
+[Action Platform](https://github.com/actionplatform/action-platform) turns scaffold, CI, versioning and deploy into one set of verbs on a CLI, a web app and an MCP server, with roles and scoped tokens on every operation. This plugin adds Sentry to its access engine and gives agents and the terminal a way to read what a release or a deploy shipped. It is listed in [plugins-index](https://github.com/actionplatform/plugins-index); [apx-example](https://github.com/actionplatform/apx-example) is the template for writing another plugin.
+
+## Contributing
+
+Git-flow branches (`<kind>/<issue>-slug`), Conventional Commits and one pull request per change, as in the [main repository's guide](https://github.com/actionplatform/action-platform/blob/master/CONTRIBUTING.md). Rules for contributors and agents are in [`AGENTS.md`](AGENTS.md); see [Develop](#develop) for the test setup.
+
+## License
+
+Apache 2.0 — see [LICENSE](LICENSE).
